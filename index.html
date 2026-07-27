@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3c2f26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="周易占卦" />
+  <meta name="description" content="独立单页面周易六十四卦解卦工具，纯前端本地运行，新中式简约风格。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>周易占卦 · 六十四卦解卦</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部标题 + 标签页 -->
+  <header class="app-header" id="appHeader">
+    <div class="brand">
+      <span class="brand-mark">易</span>
+      <div class="brand-text">
+        <h1>周易占卦</h1>
+        <p>六十四卦 · 文言解卦</p>
+      </div>
+    </div>
+    <nav class="tabbar" role="tablist" aria-label="主导航">
+      <button class="tab active" data-tab="divine" role="tab" aria-selected="true">
+        <span class="tab-ico">☯</span><span class="tab-label">开始占卦</span>
+      </button>
+      <button class="tab" data-tab="library" role="tab" aria-selected="false">
+        <span class="tab-ico">📖</span><span class="tab-label">卦库速查</span>
+      </button>
+      <button class="tab" data-tab="records" role="tab" aria-selected="false">
+        <span class="tab-ico">🗓</span><span class="tab-label">占卦记录</span>
+      </button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false">
+        <span class="tab-ico">⚙</span><span class="tab-label">设置</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- 标签页1：开始占卦 -->
+    <section class="panel active" id="panel-divine" role="tabpanel">
+      <div class="card tube-card">
+        <div class="tube" id="tube" role="button" tabindex="0" aria-label="点击卦筒起卦">
+          <div class="tube-body">
+            <span class="coin-slot"></span>
+            <span class="coin-slot"></span>
+            <span class="coin-slot"></span>
+          </div>
+          <div class="tube-cap"></div>
+        </div>
+        <p class="tube-hint" id="tubeHint">点击卦筒 或 摇一摇手机起卦</p>
+      </div>
+
+      <!-- 卦象展示区 -->
+      <div class="card hexagram-card hidden" id="hexagramCard">
+        <div class="hexagram-fig" id="hexagramFig" aria-label="卦象"></div>
+        <div class="hexagram-meta" id="hexagramMeta"></div>
+      </div>
+
+      <!-- 问题输入卡 -->
+      <div class="card question-card hidden" id="questionCard">
+        <label class="field-label" for="questionInput">请输入你想问的事情</label>
+        <textarea id="questionInput" maxlength="100" rows="3"
+          placeholder="事业 / 感情 / 决策等，选填（100字以内）"></textarea>
+        <div class="char-count"><span id="charCount">0</span>/100</div>
+        <button class="btn btn-primary" id="btnInterpret">开始解卦</button>
+        <button class="btn btn-ghost" id="btnResetDivine">重新起卦</button>
+      </div>
+
+      <!-- 解卦结果卡 -->
+      <div class="result-wrap hidden" id="resultWrap"></div>
+    </section>
+
+    <!-- 标签页2：卦库速查 -->
+    <section class="panel" id="panel-library" role="tabpanel" hidden>
+      <div class="search-bar">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="libSearch" placeholder="按卦名搜索，如「乾」「谦」「既济」" />
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+    </section>
+
+    <!-- 标签页3：占卦记录 -->
+    <section class="panel" id="panel-records" role="tabpanel" hidden>
+      <div class="records-toolbar">
+        <input type="search" id="recSearch" class="rec-search" placeholder="搜索卦名 / 问题关键词" />
+        <select id="recSort" class="rec-sort" aria-label="排序方式">
+          <option value="desc">日期倒序</option>
+          <option value="asc">日期正序</option>
+        </select>
+      </div>
+      <div class="records-list" id="recordsList"></div>
+    </section>
+
+    <!-- 标签页4：设置 -->
+    <section class="panel" id="panel-settings" role="tabpanel" hidden>
+      <div class="card">
+        <h2 class="card-title">交互设置</h2>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">铜钱音效</span>
+            <span class="setting-desc">摇卦时播放轻微铜钱碰撞声</span>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggleSound" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">摇一摇起卦</span>
+            <span class="setting-desc">晃动手机即可起卦（需授权运动传感器）</span>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggleShake" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">深色模式</span>
+            <span class="setting-desc">切换庄重深木色夜间主题</span>
+          </div>
+          <label class="switch"><input type="checkbox" id="toggleDark" /><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">数据管理</h2>
+        <p class="setting-desc mb">所有记录与设置均保存在本机浏览器，可导出备份防止丢失。</p>
+        <div class="btn-grid">
+          <button class="btn btn-outline" id="btnExport">导出全部数据</button>
+          <button class="btn btn-outline" id="btnImport">导入备份文件</button>
+          <button class="btn btn-danger" id="btnClearData">清空所有数据</button>
+        </div>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden />
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">添加到手机桌面</h2>
+        <p class="setting-desc mb" id="pwaHint">在浏览器菜单中选择「添加到主屏幕」，即可像原生 App 一样使用本工具。</p>
+        <button class="btn btn-outline" id="btnInstall" hidden>添加到主屏幕</button>
+        <p class="version-line">版本 1.0.0 · 纯前端本地运行</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部免责声明 -->
+  <footer class="disclaimer" id="disclaimer">
+    本工具为传统周易文化娱乐参考，不构成任何决策建议，请勿过度迷信。
+  </footer>
+
+  <!-- 弹窗 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

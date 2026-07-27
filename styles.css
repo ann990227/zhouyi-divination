@@ -1,0 +1,364 @@
+/* ===== 设计变量：新中式 · 深木色 + 米白宣纸 ===== */
+:root{
+  --wood:#3c2f26;
+  --wood-2:#5a4636;
+  --paper:#f1e8d6;
+  --paper-2:#faf5e9;
+  --card:#fffdf6;
+  --ink:#2c241c;
+  --ink-soft:#6f6051;
+  --ink-faint:#9a8b78;
+  --vermilion:#a8392d;
+  --vermilion-soft:#c25a4a;
+  --gold:#b08d57;
+  --line:#e6dcc6;
+  --line-soft:#efe7d6;
+  --shadow:0 8px 24px rgba(60,47,38,.10);
+  --shadow-sm:0 3px 10px rgba(60,47,38,.08);
+  --radius:18px;
+  --radius-sm:12px;
+  --maxw:560px;
+}
+[data-theme="dark"]{
+  --wood:#17120d;
+  --wood-2:#2a211a;
+  --paper:#1c1611;
+  --paper-2:#241d16;
+  --card:#2f271f;
+  --ink:#ece2d0;
+  --ink-soft:#b3a691;
+  --ink-faint:#857862;
+  --vermilion:#c75a4a;
+  --vermilion-soft:#d9715f;
+  --gold:#c9a86a;
+  --line:#433826;
+  --line-soft:#382d20;
+  --shadow:0 8px 24px rgba(0,0,0,.40);
+  --shadow-sm:0 3px 10px rgba(0,0,0,.34);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--paper-2), transparent 60%),
+    var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;font-weight:600;}
+
+/* ===== 顶部标题与标签页 ===== */
+.app-header{
+  position:sticky;top:0;z-index:30;
+  background:linear-gradient(180deg,var(--wood),var(--wood-2));
+  color:#f3e9d6;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 0;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:10px;}
+.brand-mark{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f3e9d6,#cdbf9f);
+  color:var(--wood);font-family:"Songti SC",serif;font-size:22px;font-weight:700;
+  box-shadow:inset 0 0 0 2px rgba(176,141,87,.5);
+}
+.brand-text h1{margin:0;font-size:19px;letter-spacing:2px;}
+.brand-text p{margin:1px 0 0;font-size:11px;color:#cbb89a;letter-spacing:1px;}
+
+.tabbar{
+  display:flex;gap:4px;
+}
+.tab{
+  flex:1;appearance:none;border:none;background:transparent;cursor:pointer;
+  color:#d9c8ad;font-family:inherit;font-size:13px;
+  padding:11px 4px 13px;border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  position:relative;transition:color .2s,background .2s;
+}
+.tab .tab-ico{font-size:18px;line-height:1;}
+.tab .tab-label{letter-spacing:1px;}
+.tab.active{color:#fff;background:rgba(243,233,214,.10);}
+.tab.active::after{
+  content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;
+  background:var(--gold);border-radius:3px 3px 0 0;
+}
+
+/* ===== 主区域 ===== */
+.app-main{max-width:var(--maxw);margin:0 auto;padding:16px 16px 8px;}
+.panel{display:none;animation:fade .25s ease;}
+.panel.active{display:block;}
+.panel[hidden]{display:none;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin-bottom:16px;
+  border:1px solid var(--line-soft);
+}
+.card-title{margin:0 0 14px;font-size:17px;color:var(--ink);letter-spacing:1px;}
+
+/* ===== 卦筒 ===== */
+.tube-card{text-align:center;padding:30px 20px 24px;background:linear-gradient(180deg,var(--card),var(--paper-2));}
+.tube{
+  width:96px;height:150px;margin:0 auto 18px;position:relative;cursor:pointer;
+  transform-origin:50% 100%;
+}
+.tube-body{
+  position:absolute;inset:0;border-radius:14px 14px 16px 16px;
+  background:linear-gradient(90deg,#7a5a3a,#a87c4d 35%,#8a663f 60%,#6f5132);
+  box-shadow:inset 0 0 0 2px rgba(60,40,20,.35),var(--shadow-sm);
+  overflow:hidden;
+}
+.tube-body::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,transparent 0 30px,rgba(60,40,20,.22) 30px 32px);
+}
+.coin-slot{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:40px;height:5px;border-radius:3px;background:rgba(40,26,14,.55);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.5);
+}
+.coin-slot:nth-child(1){top:28px;}
+.coin-slot:nth-child(2){top:74px;}
+.coin-slot:nth-child(3){top:120px;}
+.tube-cap{
+  position:absolute;top:-7px;left:-4px;right:-4px;height:16px;border-radius:10px;
+  background:linear-gradient(90deg,#8a663f,#c49a64 40%,#9a7444);
+  box-shadow:inset 0 0 0 2px rgba(60,40,20,.3);
+}
+.tube.shake{animation:shake .55s ease;}
+@keyframes shake{
+  0%,100%{transform:rotate(0);}
+  15%{transform:rotate(-7deg) translateX(-3px);}
+  30%{transform:rotate(6deg) translateX(3px);}
+  45%{transform:rotate(-5deg) translateX(-2px);}
+  60%{transform:rotate(4deg) translateX(2px);}
+  75%{transform:rotate(-2deg);}
+}
+.tube-hint{color:var(--ink-soft);font-size:13px;margin:0;letter-spacing:.5px;}
+
+/* ===== 卦象展示 ===== */
+.hexagram-fig{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 0 14px;}
+.yao-line{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;}
+.yao-pos{font-size:12px;color:var(--ink-faint);width:34px;text-align:right;flex:0 0 34px;}
+.yao-bar{position:relative;height:14px;border-radius:4px;background:var(--ink);}
+.yao-bar.yang{width:120px;}
+.yao-bar.yin{width:120px;background:transparent;display:flex;justify-content:space-between;}
+.yao-bar.yin .seg{height:14px;width:46%;border-radius:4px;background:var(--ink);}
+.yao-bar.changing{box-shadow:0 0 0 2px var(--vermilion);}
+.yao-mark{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:#fff;background:var(--vermilion);right:-26px;
+}
+/* 尺寸变体 */
+.fig-sm .yao-bar{height:9px;width:46px;}
+.fig-sm .yao-bar.yin .seg{height:9px;}
+.fig-sm .yao-pos{display:none;}
+.fig-xs .yao-bar{height:7px;width:34px;}
+.fig-xs .yao-bar.yin .seg{height:7px;}
+.fig-xs .yao-pos{display:none;}
+.fig-modal .yao-bar{height:11px;width:90px;}
+.fig-modal .yao-bar.yin .seg{height:11px;}
+.fig-modal .yao-pos{display:none;}
+
+.hexagram-meta{text-align:center;border-top:1px dashed var(--line);padding-top:14px;}
+.hexagram-meta .hm-name{font-family:"Songti SC",serif;font-size:26px;letter-spacing:3px;color:var(--vermilion);}
+.hexagram-meta .hm-sub{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.hexagram-meta .hm-seq{
+  display:inline-block;margin-top:8px;font-size:11px;color:var(--gold);
+  border:1px solid var(--line);border-radius:20px;padding:2px 12px;letter-spacing:1px;
+}
+
+/* ===== 问题输入 ===== */
+.field-label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:8px;letter-spacing:.5px;}
+#questionInput{
+  width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--paper-2);color:var(--ink);font-family:inherit;font-size:15px;
+  padding:12px 14px;resize:none;line-height:1.6;
+}
+#questionInput:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.18);}
+.char-count{text-align:right;font-size:12px;color:var(--ink-faint);margin:6px 2px 14px;}
+
+/* ===== 按钮 ===== */
+.btn{
+  width:100%;border:none;border-radius:var(--radius-sm);font-family:inherit;
+  font-size:15px;padding:13px;cursor:pointer;letter-spacing:1px;transition:transform .08s,opacity .2s;
+}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:linear-gradient(180deg,var(--vermilion),#8f2e24);color:#fff;box-shadow:var(--shadow-sm);font-weight:600;}
+.btn-ghost{background:transparent;color:var(--ink-soft);margin-top:10px;font-size:14px;}
+.btn-outline{border:1px solid var(--line);background:var(--paper-2);color:var(--ink);}
+.btn-danger{border:1px solid rgba(168,57,45,.4);background:rgba(168,57,45,.08);color:var(--vermilion);}
+.btn-grid{display:flex;flex-direction:column;gap:10px;}
+
+/* ===== 解卦结果分卡 ===== */
+.result-wrap{margin-top:4px;}
+.result-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 18px 16px;margin-bottom:14px;border:1px solid var(--line-soft);
+}
+.result-card h3{
+  margin:0 0 10px;font-size:16px;color:var(--wood);letter-spacing:1px;
+  display:flex;align-items:center;gap:8px;
+}
+.result-card h3::before{
+  content:"";width:5px;height:18px;border-radius:3px;background:var(--vermilion);display:inline-block;
+}
+.rc-basic{display:flex;align-items:center;gap:14px;}
+.rc-basic .rc-fig{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;}
+.rc-basic .rc-fig .yao-bar{height:9px;}
+.rc-basic .rc-fig .yao-bar.yang{width:46px;}
+.rc-basic .rc-fig .yao-bar.yin{width:46px;}
+.rc-basic .rc-fig .yao-bar.yin::before{width:19px;}
+.rc-basic .rc-fig .yao-bar.yin::after{width:19px;}
+.rc-basic-info .rc-name{font-family:"Songti SC",serif;font-size:22px;color:var(--vermilion);letter-spacing:2px;}
+.rc-basic-info .rc-trigram{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+.rc-core{margin-top:12px;font-size:15px;color:var(--ink);background:var(--paper-2);border-radius:var(--radius-sm);padding:12px 14px;line-height:1.6;}
+.guaci-orig{
+  font-family:"Songti SC",serif;font-size:15px;color:var(--ink);background:var(--paper-2);
+  border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;line-height:1.8;
+}
+.guaci-src{font-size:12px;color:var(--ink-faint);margin-top:8px;text-align:right;}
+.rc-text{font-size:15px;color:var(--ink);line-height:1.8;}
+.yao-item{background:var(--paper-2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;}
+.yao-item:last-child{margin-bottom:0;}
+.yao-item .yao-head{font-size:13px;color:var(--vermilion);font-weight:600;margin-bottom:4px;}
+.yao-item .yao-plain{font-size:14px;color:var(--ink);line-height:1.7;}
+.advice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.advice-col{border-radius:var(--radius-sm);padding:12px 14px;}
+.advice-col.do{background:rgba(120,150,90,.12);border:1px solid rgba(120,150,90,.3);}
+.advice-col.dont{background:rgba(168,57,45,.08);border:1px solid rgba(168,57,45,.25);}
+.advice-col h4{margin:0 0 8px;font-size:13px;letter-spacing:1px;}
+.advice-col.do h4{color:#5f7a3c;}
+.advice-col.dont h4{color:var(--vermilion);}
+.advice-col ul{margin:0;padding-left:18px;}
+.advice-col li{font-size:14px;color:var(--ink);margin-bottom:5px;}
+.result-foot{display:flex;gap:10px;margin-top:4px;}
+.result-foot .btn{flex:1;}
+.ref-note{font-size:11px;color:var(--ink-faint);text-align:center;margin-top:4px;line-height:1.6;}
+
+/* ===== 卦库 ===== */
+.search-bar{position:relative;margin-bottom:14px;}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6;}
+#libSearch,.rec-search{
+  width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;
+  padding:12px 14px 12px 38px;box-shadow:var(--shadow-sm);
+}
+#libSearch:focus,.rec-search:focus{outline:none;border-color:var(--gold);}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.lib-item{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:12px 6px;text-align:center;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .1s;
+}
+.lib-item:active{transform:scale(.97);}
+.lib-item .li-fig{display:flex;flex-direction:column;gap:2px;align-items:center;margin-bottom:6px;}
+.lib-item .li-fig .yao-bar{height:7px;}
+.lib-item .li-fig .yao-bar.yang{width:34px;}
+.lib-item .li-fig .yao-bar.yin{width:34px;}
+.lib-item .li-fig .yao-bar.yin::before{width:14px;}
+.lib-item .li-fig .yao-bar.yin::after{width:14px;}
+.lib-item .li-seq{font-size:11px;color:var(--gold);}
+.lib-item .li-name{font-family:"Songti SC",serif;font-size:18px;color:var(--ink);letter-spacing:1px;}
+
+/* ===== 记录 ===== */
+.records-toolbar{display:flex;gap:10px;margin-bottom:14px;}
+.records-toolbar .rec-search{padding-left:14px;}
+.rec-sort{
+  flex:0 0 110px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;padding:0 10px;box-shadow:var(--shadow-sm);
+}
+.rec-item{background:var(--card);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);border:1px solid var(--line-soft);margin-bottom:12px;overflow:hidden;}
+.rec-head{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;}
+.rec-head .rh-fig{display:flex;flex-direction:column;gap:2px;flex:0 0 auto;}
+.rec-head .rh-fig .yao-bar{height:7px;}
+.rec-head .rh-fig .yao-bar.yang{width:34px;}
+.rec-head .rh-fig .yao-bar.yin{width:34px;}
+.rec-head .rh-fig .yao-bar.yin::before{width:14px;}
+.rec-head .rh-fig .yao-bar.yin::after{width:14px;}
+.rec-head .rh-info{flex:1;min-width:0;}
+.rec-head .rh-name{font-family:"Songti SC",serif;font-size:17px;color:var(--vermilion);letter-spacing:1px;}
+.rec-head .rh-q{font-size:13px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rec-head .rh-date{font-size:11px;color:var(--ink-faint);}
+.rec-head .rh-arrow{color:var(--ink-faint);font-size:14px;transition:transform .2s;}
+.rec-item.open .rh-arrow{transform:rotate(180deg);}
+.rec-detail{display:none;padding:0 14px 14px;border-top:1px dashed var(--line);}
+.rec-item.open .rec-detail{display:block;}
+.rec-detail .rd-inner{margin-top:12px;}
+.rec-detail .rd-actions{display:flex;gap:10px;margin-top:12px;}
+.rec-empty{text-align:center;color:var(--ink-faint);padding:50px 20px;font-size:14px;}
+
+/* ===== 设置 ===== */
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line-soft);}
+.setting-row:last-child{border-bottom:none;}
+.setting-info{display:flex;flex-direction:column;gap:3px;padding-right:14px;}
+.setting-name{font-size:15px;color:var(--ink);}
+.setting-desc{font-size:12px;color:var(--ink-faint);line-height:1.5;}
+.mb{margin-bottom:14px;}
+.version-line{text-align:center;font-size:11px;color:var(--ink-faint);margin:14px 0 0;}
+
+/* 开关 */
+.switch{position:relative;display:inline-block;width:50px;height:28px;flex:0 0 50px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;inset:0;background:var(--line);border-radius:30px;transition:.25s;}
+.slider::before{content:"";position:absolute;height:22px;width:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.switch input:checked + .slider{background:var(--vermilion);}
+.switch input:checked + .slider::before{transform:translateX(22px);}
+
+/* ===== 弹窗 ===== */
+.modal-mask{
+  position:fixed;inset:0;z-index:60;background:rgba(28,22,17,.55);
+  display:flex;align-items:flex-end;justify-content:center;padding:0;
+  animation:fade .2s ease;
+}
+.modal-mask[hidden]{display:none;}
+.modal{
+  background:var(--paper);width:100%;max-width:var(--maxw);max-height:88vh;overflow-y:auto;
+  border-radius:22px 22px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));position:relative;
+  box-shadow:0 -8px 30px rgba(0,0,0,.3);animation:slideup .25s ease;
+}
+@keyframes slideup{from{transform:translateY(30px);opacity:.6;}to{transform:none;opacity:1;}}
+.modal-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border:none;background:var(--card);border-radius:50%;font-size:22px;color:var(--ink-soft);cursor:pointer;box-shadow:var(--shadow-sm);}
+.modal-body .rc-text{font-size:15px;}
+.modal-fig{display:flex;flex-direction:column;align-items:center;gap:5px;margin:6px 0 14px;}
+.modal-fig .yao-bar{height:11px;}
+.modal-fig .yao-bar.yang{width:90px;}
+.modal-fig .yao-bar.yin{width:90px;}
+.modal-fig .yao-bar.yin::before{width:37px;}
+.modal-fig .yao-bar.yin::after{width:37px;}
+.modal-title{text-align:center;font-family:"Songti SC",serif;font-size:24px;color:var(--vermilion);letter-spacing:3px;margin:0 0 2px;}
+.modal-sub{text-align:center;font-size:13px;color:var(--ink-soft);margin:0 0 14px;}
+
+/* ===== 免责声明 ===== */
+.disclaimer{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  background:var(--wood);color:#d9c8ad;font-size:11px;text-align:center;
+  padding:9px 16px calc(9px + env(safe-area-inset-bottom));letter-spacing:.5px;
+  border-top:1px solid rgba(176,141,87,.25);
+}
+
+/* ===== 轻提示 ===== */
+.toast{
+  position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:80;
+  background:rgba(44,36,28,.94);color:#f3e9d6;font-size:13px;padding:10px 18px;border-radius:24px;
+  box-shadow:var(--shadow);animation:toastin .25s ease;max-width:80%;
+}
+.toast[hidden]{display:none;}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,8px);}to{opacity:1;transform:translate(-50%,0);}}
+
+.hidden{display:none !important;}
+
+/* ===== 桌面端微调 ===== */
+@media(min-width:640px){
+  .app-main{padding-top:22px;}
+  .lib-grid{grid-template-columns:repeat(6,1fr);}
+  .modal{border-radius:22px;margin:auto;animation:fade .25s ease;}
+  .modal-mask{align-items:center;}
+}

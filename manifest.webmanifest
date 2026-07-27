@@ -1,0 +1,26 @@
+{
+  "name": "周易占卦 · 六十四卦解卦",
+  "short_name": "周易占卦",
+  "description": "独立单页面周易六十四卦解卦工具，纯前端本地运行，新中式简约风格。",
+  "lang": "zh-CN",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1e8d6",
+  "theme_color": "#3c2f26",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
